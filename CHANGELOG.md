@@ -7,6 +7,8 @@
 - The live job output on the job detail page is inserted as text. Previously it was inserted as HTML, so a text from the
   output (e.g. a customer name) could run as a script in the browser. **Applications which escape the output in their own
   `ajaxUpdateOutput` must stop doing so together with this update**, otherwise the entities are shown literally.
+- The live job output endpoint (`job_queue_ajax_update_output`) requires `ROLE_JQB_JOB_READ`, same as the job detail.
+  Controllers overriding `ajaxUpdateOutput` do not inherit the attribute and keep their own access check.
 
 ### Fixed
 

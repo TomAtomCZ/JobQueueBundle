@@ -277,6 +277,7 @@ class JobController extends AbstractController
         ]);
     }
 
+    #[IsGranted(JobQueuePermissions::ROLE_JOB_READ)]
     #[Route(path: '/ajax/update-output/{id<\d+>}', name: 'job_queue_ajax_update_output')]
     public function ajaxUpdateOutput(Job $job, Request $request): Response
     {
