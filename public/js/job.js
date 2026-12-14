@@ -9,7 +9,9 @@ document.addEventListener("DOMContentLoaded", function () {
 
     let autoScrollEnabled = true;
     let isFetching = false;
-    let currentLength = jobOutput.innerHTML.length;
+    // Length of the shown output as counted by the server. Starts at 0, so the first response brings the whole output and
+    // replaces the rendered one - its length can't be used, the HTML parser drops a leading newline and the \r of \r\n
+    let currentLength = 0;
     let currentSequence = 0;
     let latestSequence = 0;
     let interval;
@@ -66,8 +68,14 @@ document.addEventListener("DOMContentLoaded", function () {
                             // Update output if the job is running
                             jobOutput.parentElement.style.display = 'block';
                         }
-                        // Append output to the current output and update current length
-                        jobOutput.innerHTML += data.output;
+                        // Show the new output and update current length - always as text, the output can contain
+                        // anything (e.g. customer data) and must never be parsed as HTML
+                        const newOutput = data.output.replace(/\r\n?/g, '\n'); // Same as the HTML parser on page load
+                        if (currentLength === 0) {
+                            jobOutput.textContent = newOutput;
+                        } else {
+                            jobOutput.append(newOutput);
+                        }
                         currentLength = data.length;
                     }
                 }

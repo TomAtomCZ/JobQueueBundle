@@ -1,5 +1,18 @@
 # Changelog
 
+## Unreleased (2.2.1)
+
+### Security
+
+- The live job output on the job detail page is inserted as text. Previously it was inserted as HTML, so a text from the
+  output (e.g. a customer name) could run as a script in the browser. **Applications which escape the output in their own
+  `ajaxUpdateOutput` must stop doing so together with this update**, otherwise the entities are shown literally.
+
+### Fixed
+
+- The live job output no longer skips or repeats a part of the text when the output contains `&`, `<`, `>`, `\r\n` or
+  starts with an empty line.
+
 ## Unreleased (2.2.0)
 
 ### Fixed
